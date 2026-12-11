@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+
+if ! command -v tarefas >/dev/null 2>&1; then
+  printf '%s\n' 'Comando tarefas ausente do PATH. Consulte CLAUDE-TAREFAS.md para instalação e acesso.' >&2
+  exit 127
+fi
+
+exec tarefas --project quitasimples "$@"
